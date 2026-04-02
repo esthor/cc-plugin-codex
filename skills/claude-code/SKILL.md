@@ -19,7 +19,7 @@ Call Claude Code directly from Codex to leverage Claude's strengths alongside yo
 - You need a PR description, commit message, or changelog entry that communicates well
 
 **Don't call Claude when:**
-- You're doing pure algorithmic optimization (that's your strength with o3)
+- You're doing pure algorithmic optimization (that's your strength with gpt-5.3-codex)
 - The task is simple and bounded (just do it yourself)
 - You need mathematical proof or formal verification (your reasoning chains are deeper)
 - You're generating exhaustive test cases (you're more systematic at this)

@@ -1,0 +1,28 @@
+{
+  "name": "cc-plugin-codex",
+  "version": "0.1.0",
+  "description": "Call Claude Code from inside Codex to delegate tasks, get code reviews, architectural guidance, documentation, and cross-agent collaboration.",
+  "displayName": "Claude Code",
+  "shortDescription": "Delegate tasks to Claude Code for reviews, architecture, docs, and paired coding",
+  "author": "esthor",
+  "homepage": "https://github.com/esthor/cc-plugin-codex",
+  "repository": "https://github.com/esthor/cc-plugin-codex",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "anthropic",
+    "cross-agent",
+    "code-review",
+    "architecture",
+    "delegation"
+  ],
+  "category": "developer-tools",
+  "brandColor": "#D97757",
+  "defaultPrompt": [
+    "Use Claude Code to review my changes",
+    "Delegate this task to Claude",
+    "Get Claude's architectural opinion"
+  ]
+}
