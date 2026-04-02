@@ -25,20 +25,30 @@ Gives Codex the ability to delegate tasks to Claude Code, get reviews, request a
 
 Install via the Codex plugin directory, or add to a local marketplace:
 
-```bash
-# User-level marketplace (~/.agents/plugins/marketplace.json)
+```jsonc
+// User-level marketplace (~/.agents/plugins/marketplace.json)
 {
-  "plugins": [
-    {
-      "name": "cc-plugin-codex",
-      "repository": "https://github.com/esthor/cc-plugin-codex",
-      "version": "0.1.0"
+  "name": "my-marketplace",
+  "interface": {
+    "displayName": "My Plugin Marketplace"
+  },
+  "plugins": {
+    "cc-plugin-codex": {
+      "source": {
+        "type": "local",
+        "path": "~/.agents/plugins/cc-plugin-codex"
+      },
+      "policy": {
+        "installation": "allow",
+        "authentication": "none"
+      },
+      "category": "developer-tools"
     }
-  ]
+  }
 }
 
-# Or repo-level marketplace ($REPO_ROOT/.agents/plugins/marketplace.json)
-# Same format — scoped to the project
+// Or repo-level marketplace ($REPO_ROOT/.agents/plugins/marketplace.json)
+// Same format — scoped to the project
 ```
 
 Then in Codex, run `/plugins` to install.
