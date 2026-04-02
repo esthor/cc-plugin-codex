@@ -2,7 +2,7 @@
 
 ## Strengths Comparison
 
-| Capability | Codex (o3/o4) | Claude Code | Delegate? |
+| Capability | Codex (gpt-5.3-codex / gpt-5.4) | Claude Code | Delegate? |
 |-----------|---------------|-------------|-----------|
 | Deep algorithmic reasoning | Stronger | Good | No — Codex |
 | Mathematical proof | Stronger | Good | No — Codex |

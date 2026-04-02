@@ -23,30 +23,51 @@ Gives Codex the ability to delegate tasks to Claude Code, get reviews, request a
 
 ## Installation
 
-```bash
-# Copy to your Codex skills directory
-cp -r claude-code ~/.codex/skills/
+Install via the Codex plugin directory, or add to a local marketplace:
 
-# Or for project-level
-cp -r claude-code .codex/skills/
+```bash
+# User-level marketplace (~/.agents/plugins/marketplace.json)
+{
+  "plugins": [
+    {
+      "name": "cc-plugin-codex",
+      "repository": "https://github.com/esthor/cc-plugin-codex",
+      "version": "0.1.0"
+    }
+  ]
+}
+
+# Or repo-level marketplace ($REPO_ROOT/.agents/plugins/marketplace.json)
+# Same format — scoped to the project
 ```
 
-Restart Codex to activate.
+Then in Codex, run `/plugins` to install.
+
+## Plugin Structure
+
+```
+.codex-plugin/
+  plugin.json              # Plugin manifest
+skills/
+  claude-code/
+    SKILL.md               # Main skill instructions
+scripts/
+  claude-run.sh            # General-purpose Claude Code invocation
+  claude-review-loop.sh    # Iterative cross-review workflow
+  claude-consensus.sh      # Independent architectural plan as JSON
+references/
+  claude-code-cli.md       # Claude Code CLI reference
+  delegation-heuristics.md # When to delegate to Claude vs keep in Codex
+```
 
 ## Requirements
 
 - [Claude Code CLI](https://code.claude.com) installed and authenticated
 - Anthropic API key or interactive login completed
 
-## Helper Scripts
-
-- `scripts/claude-run.sh` — General-purpose Claude Code invocation with mode flags
-- `scripts/claude-review-loop.sh` — Iterative cross-review workflow
-- `scripts/claude-consensus.sh` — Get Claude's independent architectural plan as structured JSON
-
 ## Why?
 
-Codex and Claude have different strengths. Codex (o3) is exceptional at deep reasoning, mathematical precision, and exhaustive analysis. Claude excels at architecture, creative solutions, clear communication, and long-context understanding. This plugin lets you use both without switching tools.
+Codex and Claude have different strengths. Codex (gpt-5.3-codex / gpt-5.4) is exceptional at deep reasoning, mathematical precision, and exhaustive analysis. Claude excels at architecture, creative solutions, clear communication, and long-context understanding. This plugin lets you use both without switching tools.
 
 ## License
 

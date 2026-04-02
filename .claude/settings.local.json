@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:developers.openai.com)",
+      "WebSearch",
+      "Bash(git add:*)"
+    ]
+  },
+  "prefersReducedMotion": true
+}
